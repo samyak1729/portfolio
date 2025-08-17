@@ -60,7 +60,7 @@ export function Contact() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">Get In Touch</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Let's collaborate on AI projects or discuss opportunities in artificial intelligence
+            Lets collaborate on AI projects or discuss opportunities in artificial intelligence
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export function Contact() {
                         className="flex items-center gap-4 p-3 rounded-lg border border-border hover:border-primary/50 hover:bg-secondary/50 transition-all group"
                       >
                         <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                          {typeof IconComponent === "function" ? (
+                          {link.name === 'X (Twitter)' ? (
                             <IconComponent />
                           ) : (
                             <IconComponent className="h-5 w-5 text-primary" />
@@ -142,10 +142,10 @@ export function Contact() {
 
             <Card className="bg-card border-border">
               <CardContent className="p-6">
-                <h3 className="font-semibold text-primary mb-4">Let's Build Something Amazing</h3>
+                <h3 className="font-semibold text-primary mb-4">Lets Build Something Amazing</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  I'm always interested in discussing AI projects, research opportunities, and innovative applications
-                  of artificial intelligence. Whether you're looking to collaborate or just want to chat about the
+                  Im always interested in discussing AI projects, research opportunities, and innovative applications
+                  of artificial intelligence. Whether youre looking to collaborate or just want to chat about the
                   latest in AI, feel free to reach out!
                 </p>
               </CardContent>

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -12,6 +13,7 @@ const projects = [
     status: "Private / Ongoing",
     isPrivate: true,
     date: "Jul 2024",
+    image: "/projects/deep-research-agent.png",
   },
   {
     title: "RAG App for Startup Documents",
@@ -21,6 +23,7 @@ const projects = [
     status: "Ongoing",
     isPrivate: false,
     date: "Ongoing",
+    image: "/projects/rag-app-startup-docs.png",
   },
   {
     title: "AI Voice Agency Landing Page",
@@ -30,6 +33,8 @@ const projects = [
     status: "Completed",
     isPrivate: false,
     date: "2024",
+    link: "https://ai-voice-agency-delta.vercel.app/",
+    image: "/projects/ai-voice-agency.png",
   },
   {
     title: "Presage – Biotech Startup Landing Page",
@@ -39,6 +44,8 @@ const projects = [
     status: "Completed",
     isPrivate: false,
     date: "2024",
+    link: "https://presage.vercel.app",
+    image: "/projects/presage-biotech.png",
   },
   {
     title: "AI Content Manager (Consume Wisely)",
@@ -48,6 +55,7 @@ const projects = [
     status: "Ongoing",
     isPrivate: false,
     date: "Ongoing",
+    image: "/projects/ai-content-manager.png",
   },
 ]
 
@@ -69,7 +77,17 @@ export function Projects() {
               className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
             >
               <CardHeader>
-                <div className="flex items-start justify-between gap-4">
+                {project.image && (
+                  <div className="relative h-48 w-full overflow-hidden rounded-t-lg">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      layout="fill"
+                      objectFit="cover"
+                    />
+                  </div>
+                )}
+                <div className="flex items-start justify-between gap-4 pt-4">
                   <CardTitle className="text-lg text-primary leading-tight">{project.title}</CardTitle>
                   <div className="flex gap-2">
                     {project.isPrivate ? (
@@ -79,9 +97,13 @@ export function Projects() {
                         <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
                           <Github className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-                          <ExternalLink className="h-4 w-4" />
-                        </Button>
+                        {project.link && (
+                          <a href={project.link} target="_blank" rel="noopener noreferrer">
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                              <ExternalLink className="h-4 w-4" />
+                            </Button>
+                          </a>
+                        )}
                       </>
                     )}
                   </div>

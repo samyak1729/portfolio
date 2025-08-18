@@ -23,14 +23,15 @@ export function Hero() {
           </h1>
 
           <p className="text-xl sm:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            AI Engineer crafting intelligent systems and agentic solutions that push the boundaries of artificial
-            intelligence
+            AI Engineer crafting intelligent systems and agentic solutions
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              <Mail className="mr-2 h-4 w-4" />
-              Get In Touch
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
+              <a href="mailto:samyak5jan@gmail.com?subject=Reaching%20Out&body=Hey%2C%20I%20was%20going%20through%20your%20portfolio%20and%20thought%20I%20would%20drop%20an%20email.">
+                <Mail className="mr-2 h-4 w-4" />
+                Get In Touch
+              </a>
             </Button>
 
             <div className="flex gap-4">
